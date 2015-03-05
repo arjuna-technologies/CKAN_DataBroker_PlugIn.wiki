@@ -1,4 +1,6 @@
-# start_ckan.sh
+# Starting CKAN from Docker images
+
+start_ckan.sh
 
     #!/bin/sh
   
