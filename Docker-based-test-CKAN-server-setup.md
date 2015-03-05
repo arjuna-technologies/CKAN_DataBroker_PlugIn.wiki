@@ -22,3 +22,23 @@ After "Adding user 'admin'" is printed you will be asked if an 'admin' account s
 When prompted enter a password, then when prompted confirm the password.
 
 The CKAN server will respond to http requests on port 80.
+
+# Installing the CKAN DISQUS Plugin
+Based on instructions from <https://github.com/ckan/ckanext-disqus>.
+
+Log into your CKAN docker container
+
+    docker exec -i -t <container_id> bash
+
+Install the plugin
+
+    pip install -e git+https://github.com/okfn/ckanext-disqus#egg=ckanext-disqus
+
+Configure the plugin.  Edit the ckan.ini file (/etc/ckan/default/ckan.ini) in my installation.  Add/Edit the following
+
+    ckan.plugins = disqus \<other-plugins\>
+    disqus.name = YOUR_DISQUS_NAME #for our tests we own the nclckantest 'board'
+
+Optionally bundle your docker container into a new image.
+
+
